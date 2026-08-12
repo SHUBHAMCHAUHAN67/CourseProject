@@ -1,0 +1,82 @@
+:root {
+  /* Color tokens — "local instrument panel" palette */
+  --bg: #14161a;
+  --bg-elevated: #1c1f26;
+  --bg-input: #1a1d24;
+  --border: #2a2e37;
+  --border-soft: #23262e;
+  --text: #edeae3;
+  --text-secondary: #8a8f98;
+  --text-tertiary: #5b606b;
+  --accent: #5b8def;
+  --accent-dim: #5b8def33;
+  --amber: #e8a33d;
+  --amber-dim: #e8a33d26;
+  --error: #e05a5a;
+
+  /* Type */
+  --font-display: "Space Grotesk", system-ui, sans-serif;
+  --font-body: "Inter", system-ui, -apple-system, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "SF Mono", monospace;
+
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+}
+
+#root {
+  height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+button {
+  font-family: inherit;
+}
+
+button:focus-visible,
+textarea:focus-visible,
+input:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+::selection {
+  background: var(--accent-dim);
+}
+
+/* Scrollbar — kept quiet, on-brand with the instrument-panel feel */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border);
+  border-radius: 4px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    transition-duration: 0.001ms !important;
+  }
+}
